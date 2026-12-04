@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import { containsArmoredMessage, encryptBytes, encryptText } from "../core/crypto";
 import { SHORT_MESSENGER_LIMIT } from "../config";
 import { errorText, formatSize, useT } from "../i18n";
@@ -37,12 +37,12 @@ export function EncryptView({ ctx, active }: { ctx: AppCtx; active: boolean }) {
 
   const selfOnly = selected.includes(SELF);
   const chosen = contacts.filter((c) => selected.includes(c.id));
-  const recipients = useMemo(() => {
+  const recipients = (() => {
     if (selfOnly) return [session.recipient];
     const r = chosen.map((c) => c.recipient);
     if (r.length && settings.encryptToSelf) r.push(session.recipient);
     return r;
-  }, [selfOnly, chosen, settings.encryptToSelf, session.recipient]);
+  })();
 
   const unverified = chosen.filter((c) => !c.verified);
   const looksEncrypted = mode === "text" && containsArmoredMessage(text);

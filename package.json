@@ -16,7 +16,8 @@
     "tauri": "tauri",
     "format": "prettier --write .",
     "lint": "prettier --check . && tsc --noEmit",
-    "build:tauri": "tsc --noEmit && vite build --mode tauri"
+    "build:tauri": "tsc --noEmit && vite build --mode tauri",
+    "test:desktop": "node e2e-desktop/smoke.mjs"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.13.0",

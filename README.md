@@ -80,6 +80,7 @@ npm test             # unit + interop tests (interop needs the `age` CLI)
 npm run build        # static web build → dist/
 npm run build:single # single self-contained HTML → dist-single/index.html
 npx playwright test  # end-to-end tests (after npm run build)
+npm run test:desktop # Linux: drives the real desktop app via tauri-driver (after tauri build --no-bundle)
 npm run tauri dev    # desktop app (needs Rust + Tauri prerequisites)
 npm run tauri build  # desktop installers
 ```
@@ -92,6 +93,7 @@ src/ui/        Preact UI
 src-tauri/     desktop shell (Tauri 2) – only a window + save dialog, no crypto in Rust
 tests/         Vitest unit + age CLI interop tests
 e2e/           Playwright end-to-end tests (two users exchanging messages, backups, …)
+e2e-desktop/   smoke test of the real desktop app (WebKit) incl. age CLI interop
 ```
 
 ## Roadmap
