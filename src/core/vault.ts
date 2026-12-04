@@ -158,12 +158,7 @@ export class Store {
   }
 
   /** Creates a new vault. If `identity` is given (import), it is used instead of a fresh key. */
-  async create(
-    name: string,
-    passphrase: string,
-    identity?: string,
-    contacts: Contact[] = [],
-  ): Promise<Session> {
+  async create(name: string, passphrase: string, identity?: string, contacts: Contact[] = []): Promise<Session> {
     if (passphrase.length < MIN_PASSPHRASE_LENGTH) throw new CryptoError("wrong-passphrase", "passphrase too short");
     let id: string;
     let recipient: string;

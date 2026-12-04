@@ -15,7 +15,7 @@ describe("vault", () => {
     expect(store.info()).toEqual({ name: "Marvin", recipient: s.recipient });
 
     // nothing secret in storage
-    const dump = JSON.stringify([...((kv as unknown as { m: Map<string, string> }).m.entries())]);
+    const dump = JSON.stringify([...(kv as unknown as { m: Map<string, string> }).m.entries()]);
     expect(dump).not.toContain("AGE-SECRET-KEY");
 
     const s2 = await new Store(kv, LOGN).unlock(PW);
@@ -38,7 +38,7 @@ describe("vault", () => {
     const s = await store.create("Marvin", PW);
     const bob = await generateKeyPair();
     await s.saveContacts([makeContact("Bob Geheim", bob.recipient)]);
-    const dump = JSON.stringify([...((kv as unknown as { m: Map<string, string> }).m.entries())]);
+    const dump = JSON.stringify([...(kv as unknown as { m: Map<string, string> }).m.entries()]);
     expect(dump).not.toContain("Bob Geheim");
     expect(dump).not.toContain(bob.recipient);
     const s2 = await store.unlock(PW);
@@ -107,7 +107,13 @@ describe("vault", () => {
   it("ignores broken contact entries", async () => {
     const kp = await generateKeyPair();
     const p = await parseKeyMaterial(
-      JSON.stringify({ app: "3ncrypted", v: 1, name: "n", identity: kp.identity, contacts: [{ name: "bad", recipient: "age1bad" }, null, 5] }),
+      JSON.stringify({
+        app: "3ncrypted",
+        v: 1,
+        name: "n",
+        identity: kp.identity,
+        contacts: [{ name: "bad", recipient: "age1bad" }, null, 5],
+      }),
     );
     expect(p.contacts).toEqual([]);
   });

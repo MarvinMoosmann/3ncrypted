@@ -10,13 +10,7 @@
  * This module only adds glue: key validation, robust handling of armored
  * messages that went through messengers, and error classification.
  */
-import {
-  Decrypter,
-  Encrypter,
-  armor,
-  generateX25519Identity,
-  identityToRecipient,
-} from "age-encryption";
+import { Decrypter, Encrypter, armor, generateX25519Identity, identityToRecipient } from "age-encryption";
 
 export const ARMOR_BEGIN = "-----BEGIN AGE ENCRYPTED FILE-----";
 export const ARMOR_END = "-----END AGE ENCRYPTED FILE-----";

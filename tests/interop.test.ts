@@ -8,7 +8,15 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { armorEncode, decryptArmored, decryptBytes, encryptBytes, encryptText, encryptWithPassphrase, generateKeyPair } from "../src/core/crypto";
+import {
+  armorEncode,
+  decryptArmored,
+  decryptBytes,
+  encryptBytes,
+  encryptText,
+  encryptWithPassphrase,
+  generateKeyPair,
+} from "../src/core/crypto";
 import { MemoryKV, Store, openBackup } from "../src/core/vault";
 
 function hasAge(): boolean {

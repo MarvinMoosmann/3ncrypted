@@ -96,7 +96,10 @@ describe("encrypt / decrypt", () => {
 
   it("supports groups (many recipients)", async () => {
     const members = await Promise.all(Array.from({ length: 5 }, () => generateKeyPair()));
-    const armored = await encryptText("an alle", members.map((m) => m.recipient));
+    const armored = await encryptText(
+      "an alle",
+      members.map((m) => m.recipient),
+    );
     for (const m of members) expect(dec(await decryptArmored(armored, [m.identity]))).toBe("an alle");
   });
 
@@ -151,7 +154,10 @@ describe("messenger mangling", () => {
       armored.replace(/\n/g, "\r\n"), // windows
       armored.replace(/\n/g, ""), // all on one line
       armored.replace(/-----/g, "——"), // smart punctuation
-      armored.split("\n").map((l) => "> " + l).join("\n"), // mail quoting
+      armored
+        .split("\n")
+        .map((l) => "> " + l)
+        .join("\n"), // mail quoting
       "[12:01] Bob: " + armored + " (weitergeleitet)", // chat context around
       armored.replace(/\n/g, "\n\n"), // double spacing
       armored.replace(/(.{20})/g, "$1​"), // zero-width spaces

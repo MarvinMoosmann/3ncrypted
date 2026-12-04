@@ -1,0 +1,6 @@
+dist
+dist-single
+src-tauri/target
+src-tauri/gen
+package-lock.json
+LICENSE
