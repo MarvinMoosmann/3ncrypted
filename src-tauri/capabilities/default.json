@@ -1,0 +1,18 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Minimal permissions: save files chosen by the user, open the project website.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "dialog:allow-save",
+    "fs:allow-write-file",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        { "url": "https://github.com/MarvinMoosmann/3ncrypted*" },
+        { "url": "https://marvinmoosmann.github.io/3ncrypted*" }
+      ]
+    }
+  ]
+}

@@ -15,12 +15,14 @@
     "test:e2e": "playwright test",
     "tauri": "tauri",
     "format": "prettier --write .",
-    "lint": "prettier --check . && tsc --noEmit"
+    "lint": "prettier --check . && tsc --noEmit",
+    "build:tauri": "tsc --noEmit && vite build --mode tauri"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.13.0",
     "@tauri-apps/plugin-dialog": "^2.9.0",
     "@tauri-apps/plugin-fs": "^2.8.0",
+    "@tauri-apps/plugin-opener": "^2.7.3",
     "age-encryption": "^0.3.1",
     "preact": "^11.2.0",
     "qrcode-generator": "^2.0.4"

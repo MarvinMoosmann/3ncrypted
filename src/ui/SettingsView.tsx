@@ -2,7 +2,7 @@ import { useState } from "preact/hooks";
 import { MIN_PASSPHRASE_LENGTH } from "../core/vault";
 import { SOURCE_URL, VERSION } from "../config";
 import { errorText, useT } from "../i18n";
-import { saveFile, today } from "../platform";
+import { openExternal, saveFile, today } from "../platform";
 import type { Lang } from "../settings";
 import type { AppCtx } from "./App";
 import { Button, Field, Modal, Notice, PasswordInput, StrengthMeter, useToast } from "./components";
@@ -92,9 +92,9 @@ export function SettingsView({ ctx }: { ctx: AppCtx }) {
           <b>{t("set.limits")}:</b> {t("set.limitsText")}
         </p>
         <p class="small">
-          <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">
+          <button class="linklike" onClick={() => void openExternal(SOURCE_URL)}>
             {t("set.source")} ↗
-          </a>
+          </button>
         </p>
       </div>
 

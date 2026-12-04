@@ -80,6 +80,16 @@ export async function shareText(text: string): Promise<void> {
   }
 }
 
+/** Opens a link in the system browser (desktop app) or a new tab (web). */
+export async function openExternal(url: string): Promise<void> {
+  if (isTauri()) {
+    const { openUrl } = await import("@tauri-apps/plugin-opener");
+    await openUrl(url);
+    return;
+  }
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
 export function today(): string {
   return new Date().toISOString().slice(0, 10);
 }
