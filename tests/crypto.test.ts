@@ -64,6 +64,8 @@ describe("keys", () => {
     const text = `Hey! Mein 3ncrypted-Schlüssel: ${a.recipient}\nund von Lisa: ${b.recipient.toUpperCase()}. Ciao ${a.recipient}`;
     expect(findRecipients(text)).toEqual([a.recipient, b.recipient]);
     expect(findRecipients("nothing here age1abc")).toEqual([]);
+    // text glued to the key
+    expect(findRecipients(`key:${a.recipient}Danke`)).toEqual([a.recipient]);
   });
 });
 

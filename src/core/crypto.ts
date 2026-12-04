@@ -94,7 +94,10 @@ const RECIPIENT_RE = /age1(?:pq1)?[02-9ac-hj-np-z]{58,}/gi;
 export function findRecipients(text: string): string[] {
   const out: string[] = [];
   for (const m of text.matchAll(RECIPIENT_RE)) {
-    const candidate = m[0].toLowerCase();
+    let candidate = m[0].toLowerCase();
+    // A plain X25519 key is exactly 62 characters. If letters stick to it
+    // ("…p4m4mDanke"), the greedy match is too long – retry with the prefix.
+    if (!isValidRecipient(candidate) && !candidate.startsWith("age1pq1")) candidate = candidate.slice(0, 62);
     if (isValidRecipient(candidate) && !out.includes(candidate)) out.push(candidate);
   }
   return out;
